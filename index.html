@@ -676,7 +676,8 @@ function setDay(offset, btn){
       {n:'JAVIER MENENDEZ GOMEZ',desde:20261130,hasta:20261231}, // hasta el 1 de enero
       {n:'LUCIANO',desde:20261130,hasta:20270103},
       {n:'IBRAHIMA DIA',desde:20261201,hasta:20261215},          // vacaciones del 1 al 15 de diciembre
-      {n:'MBAYE KAERE',desde:20261219,hasta:20270103}            // desde el 19 de diciembre en adelante
+      {n:'MBAYE KAERE',desde:20261219,hasta:20270103},           // desde el 19 de diciembre en adelante
+      {n:'JAGOBA',desde:20261224,hasta:20270103}                 // vacaciones del 24 de diciembre al 3 de enero
     ];
     const noDisp=n=>NO_DISPONIBLES.some(x=>x.n===n&&ymd>=x.desde&&ymd<=x.hasta);
     const working=allNames.filter(n=>!resting.includes(n) && !(isOct30 && ausentes30.has(n)) && !(enVacCiprian && n==='CIPRIAN BAESU') && !noDisp(n));
