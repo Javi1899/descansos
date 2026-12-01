@@ -139,6 +139,8 @@
   .hoy-badge.cian,.work-badge.cian{background:#66ffff;border-color:#00cccc;color:#000;}
   /* VERDE — JOSE LUIS NUÑEZ, RUBEN GION, RUBEN DARIO, ALFREDO MANUEL SOBRINO */
   .hoy-badge.verde,.work-badge.verde{background:#00ff00;border-color:#00b800;color:#000;box-shadow:0 0 16px #00ff0088,0 0 40px #00ff0033;animation:pulseVerde 2s ease-in-out infinite;}
+  /* VERDE — GABRIEL ANTUNEZ RAMIREZ */
+  .hoy-badge.gabriel,.work-badge.gabriel{background:#00e676;border-color:#00b85a;color:#001a0d;box-shadow:0 0 16px #00e67688,0 0 40px #00e67633;animation:pulseVerde 2s ease-in-out infinite;}
   /* ROSA — LUCIANO */
   .hoy-badge.rosa,.work-badge.rosa{background:#ffccff;border-color:#cc88cc;color:#000;}
   /* ROJO — MANUEL FERNANDEZ TRESPALACIOS */
@@ -351,7 +353,7 @@ for(let i=0;i<18;i++){
       <span>PROTOCOLO ACTIVO — DICIEMBRE 2026</span>
     </div>
     <h1>DESCANSOS</h1>
-    <p class="subtitle">Cuadrante de Descansos — Limpieza de Llanes — Noviembre 2026</p>
+    <p class="subtitle">Cuadrante de Descansos — Limpieza de Llanes — Diciembre 2026</p>
   </header>
 
   <div class="line-deco"><div class="ldi"></div></div>
@@ -431,11 +433,12 @@ const weeks=[
     nums:[30,1,2,3,4,5,6],
     months:[10,11,11,11,11,11,11],
     workers:[
-      ['LUIS FCO. ALONSO ALVAREZ','LUIS FCO. ALONSO ALVAREZ','JUAN PRIETO','EMILIO MARCOS','JAGOBA','JAGOBA','RUBEN DARIO'],
-      ['MARCOS PEREIRA','MARCOS PEREIRA','MBAYE KAERE','BENITO ROMANO NORIEGA','GABRIEL ANTUNEZ','FELIX GARCIA FERNANDEZ','JESUS P. OLIVA'],
-      ['','','CIPRIAN BAESU','','','VICTORIANO ANCA ROMANO','BAMBA NDIAYE'],
-      ['','','GERARDO','','','','VICTORIANO ANCA ROMANO'],
-      ['','','','','','','FELIX GARCIA FERNANDEZ'],
+      ["LUIS FCO. ALONSO ALVAREZ","LUIS FCO. ALONSO ALVAREZ","JUAN PRIETO","EMILIO MARCOS","JAGOBA","JAGOBA","GABRIEL ANTUNEZ"],
+      ["MARCOS PEREIRA","MARCOS PEREIRA","MBAYE KAERE","","GABRIEL ANTUNEZ","FELIX GARCIA FERNANDEZ","RUBEN DARIO"],
+      ["","","CIPRIAN BAESU","","","VICTORIANO ANCA ROMANO","JESUS P. OLIVA"],
+      ["","","GERARDO","","","","BAMBA NDIAYE"],
+      ["","","","","","","VICTORIANO ANCA ROMANO"],
+      ["","","","","","","FELIX GARCIA FERNANDEZ"]
     ],
     note:'SEMANA 1 — LUN 30 es día de NOVIEMBRE; MAR 1 a DOM 6 son días de DICIEMBRE'
   },
@@ -444,11 +447,12 @@ const weeks=[
     nums:[7,8,9,10,11,12,13],
     months:[11,11,11,11,11,11,11],
     workers:[
-      ['LUIS FCO. ALONSO ALVAREZ','GABRIEL ANTUNEZ','GABRIEL ANTUNEZ','BAMBA NDIAYE','CIPRIAN BAESU','JESUS P. OLIVA','BAMBA NDIAYE'],
-      ['MARCOS PEREIRA','RUBEN DARIO','GERARDO','MBAYE KAERE','EMILIO MARCOS','JAGOBA','FELIX GARCIA FERNANDEZ'],
-      ['','','JUAN PRIETO','','','CIPRIAN BAESU','VICTORIANO ANCA ROMANO'],
-      ['','','MBAYE KAERE','','','EMILIO MARCOS','JESUS P. OLIVA'],
-      ['','','','','','','RUBEN DARIO'],
+      ["LUIS FCO. ALONSO ALVAREZ","MARCOS PEREIRA","BAMBA NDIAYE","MBAYE KAERE","CIPRIAN BAESU","JESUS P. OLIVA","BAMBA NDIAYE"],
+      ["","RUBEN DARIO","GERARDO","","EMILIO MARCOS","JAGOBA","FELIX GARCIA FERNANDEZ"],
+      ["","","JUAN PRIETO","","","CIPRIAN BAESU","VICTORIANO ANCA ROMANO"],
+      ["","","MBAYE KAERE","","","EMILIO MARCOS","JESUS P. OLIVA"],
+      ["","","","","","","RUBEN DARIO"],
+      ["","","","","","","GABRIEL ANTUNEZ"]
     ],
     note:'SEMANA 2'
   },
@@ -457,12 +461,13 @@ const weeks=[
     nums:[14,15,16,17,18,19,20],
     months:[11,11,11,11,11,11,11],
     workers:[
-      ['MARCOS PEREIRA','MARCOS PEREIRA','CIPRIAN BAESU','LUIS FCO. ALONSO ALVAREZ','JAGOBA','EMILIO MARCOS','BAMBA NDIAYE'],
-      ['','','GERARDO','','LUIS FCO. ALONSO ALVAREZ','FELIX GARCIA FERNANDEZ','BENITO ROMANO NORIEGA'],
-      ['','','IBRAHIMA DIA','','GABRIEL ANTUNEZ','JAGOBA','JESUS P. OLIVA'],
-      ['','','JUAN PRIETO','','','VICTORIANO ANCA ROMANO','RUBEN DARIO'],
-      ['','','','','','','VICTORIANO ANCA ROMANO'],
-      ['','','','','','','FELIX GARCIA FERNANDEZ'],
+      ["MARCOS PEREIRA","MARCOS PEREIRA","CIPRIAN BAESU","GABRIEL ANTUNEZ","JAGOBA","EMILIO MARCOS","BAMBA NDIAYE"],
+      ["","","GERARDO","LUIS FCO. ALONSO ALVAREZ","LUIS FCO. ALONSO ALVAREZ","FELIX GARCIA FERNANDEZ","BENITO ROMANO NORIEGA"],
+      ["","","IBRAHIMA DIA","","","JAGOBA","JESUS P. OLIVA"],
+      ["","","JUAN PRIETO","","","VICTORIANO ANCA ROMANO","RUBEN DARIO"],
+      ["","","","","","","VICTORIANO ANCA ROMANO"],
+      ["","","","","","","FELIX GARCIA FERNANDEZ"],
+      ["","","","","","","GABRIEL ANTUNEZ"]
     ],
     note:'SEMANA 3'
   },
@@ -471,12 +476,12 @@ const weeks=[
     nums:[21,22,23,24,25,26,27],
     months:[11,11,11,11,11,11,11],
     workers:[
-      ['GABRIEL ANTUNEZ','GABRIEL ANTUNEZ','VICTORIANO ANCA ROMANO','CIPRIAN BAESU','CIPRIAN BAESU','EMILIO MARCOS','BAMBA NDIAYE'],
-      ['','RUBEN DARIO','GERARDO','JUAN PRIETO','MARCOS PEREIRA','JESUS P. OLIVA','BENITO ROMANO NORIEGA'],
-      ['','','IBRAHIMA DIA','GERARDO','','BAMBA NDIAYE','EMILIO MARCOS'],
-      ['','','JUAN PRIETO','IBRAHIMA DIA','','','JESUS P. OLIVA'],
-      ['','','','LUIS FCO. ALONSO ALVAREZ','','','RUBEN DARIO'],
-      ['','','','','','','FELIX GARCIA FERNANDEZ'],
+      ["LUIS FCO. ALONSO ALVAREZ","MARCOS PEREIRA","VICTORIANO ANCA ROMANO","CIPRIAN BAESU","CIPRIAN BAESU","EMILIO MARCOS","BAMBA NDIAYE"],
+      ["","RUBEN DARIO","GERARDO","JUAN PRIETO","","JESUS P. OLIVA","GABRIEL ANTUNEZ"],
+      ["","","IBRAHIMA DIA","GERARDO","","BAMBA NDIAYE","EMILIO MARCOS"],
+      ["","","JUAN PRIETO","IBRAHIMA DIA","","","JESUS P. OLIVA"],
+      ["","","","","","","RUBEN DARIO"],
+      ["","","","","","","FELIX GARCIA FERNANDEZ"]
     ],
     note:'SEMANA 4'
   },
@@ -485,11 +490,12 @@ const weeks=[
     nums:[28,29,30,31,1,2,3],
     months:[11,11,11,11,0,0,0],
     workers:[
-      ['GABRIEL ANTUNEZ','MARCOS PEREIRA','LUIS FCO. ALONSO ALVAREZ','IBRAHIMA DIA','JAVIER MENENDEZ GOMEZ','EMILIO MARCOS','VICTORIANO ANCA ROMANO'],
-      ['MARCOS PEREIRA','','GERARDO','LUIS FCO. ALONSO ALVAREZ','','FELIX GARCIA FERNANDEZ','JESUS P. OLIVA'],
-      ['','','IBRAHIMA DIA','JUAN PRIETO','','VICTORIANO ANCA ROMANO','RUBEN DARIO'],
-      ['','','JUAN PRIETO','GERARDO','','','FELIX GARCIA FERNANDEZ'],
-      ['','','','CIPRIAN BAESU','','',''],
+      ["MARCOS PEREIRA","MARCOS PEREIRA","LUIS FCO. ALONSO ALVAREZ","GABRIEL ANTUNEZ","JAVIER MENENDEZ GOMEZ","EMILIO MARCOS","VICTORIANO ANCA ROMANO"],
+      ["","","GERARDO","IBRAHIMA DIA","","FELIX GARCIA FERNANDEZ","GABRIEL ANTUNEZ"],
+      ["","","IBRAHIMA DIA","LUIS FCO. ALONSO ALVAREZ","","VICTORIANO ANCA ROMANO","JESUS P. OLIVA"],
+      ["","","JUAN PRIETO","JUAN PRIETO","","","RUBEN DARIO"],
+      ["","","","GERARDO","","","FELIX GARCIA FERNANDEZ"],
+      ["","","","CIPRIAN BAESU","","",""]
     ],
     note:'SEMANA 5 — VIE 1 a DOM 3 son días de ENERO'
   },
@@ -560,7 +566,6 @@ const AMARILLOS=new Set([
   'VICTORIANO ANCA ROMANO',
   'EMILIO MARCOS',
   'EMILIO MARCOS SANCHEZ',
-  'GABRIEL ANTUNEZ',
   'FELIX GARCIA FERNANDEZ',
   'BAMBA NDIAYE'
 ]);
@@ -637,7 +642,7 @@ function setDay(offset, btn){
   const rosas=new Set(['LUCIANO']);
   const rojos=new Set([]);
 
-  function badgeClass(n){ if(amarillos.has(n))return'amarillo'; if(dorados.has(n))return'dorado'; if(azules.has(n))return'azul'; if(cyanes.has(n))return'cian'; if(verdes.has(n))return'verde'; if(rosas.has(n))return'rosa'; if(rojos.has(n))return'rojo'; return''; }
+  function badgeClass(n){ if(n==='GABRIEL ANTUNEZ')return'gabriel'; if(amarillos.has(n))return'amarillo'; if(dorados.has(n))return'dorado'; if(azules.has(n))return'azul'; if(cyanes.has(n))return'cian'; if(verdes.has(n))return'verde'; if(rosas.has(n))return'rosa'; if(rojos.has(n))return'rojo'; return''; }
   function prefix(n){ return(dorados.has(n)||azules.has(n)||cyanes.has(n)||verdes.has(n)||rosas.has(n)||rojos.has(n)||amarillos.has(n))?'🧹 ':''; }
   function makeBadge(baseClass,n){ const c=badgeClass(n); return`<div class="${baseClass}${c?' '+c:''}">${prefix(n)}${n}</div>`; }
 
