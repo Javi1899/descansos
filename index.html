@@ -571,21 +571,15 @@ const AMARILLOS=new Set([
 ]);
 function countAmarillos(names){ return names.filter(n=>AMARILLOS.has(n)).length; }
 
-// AVISO GERARDO: solo de lunes a sábado (nunca domingo) y solo si descansa RUBEN DARIO
-// key = 'mes0-día' (mes 0-based). Desde el 24 nov: martes (RUBEN DARIO) lo da FELIX, en rojo.
-// DICIEMBRE: avisos rojos fijos por fecha (key 'mes0-día'): jueves 3, 17 y 31 → NUEVA; martes 8 y 22 → POSADA
-const FELIX_DIC={'11-3':'NUEVA','11-17':'NUEVA','11-31':'NUEVA','11-8':'POSADA','11-22':'POSADA'};
+// AVISO FÉLIX (rojo): de lunes a sábado, cuando descansa RUBEN DARIO → FÉLIX cubre POSADA;
+// cuando descansa GABRIEL ANTUNEZ → FÉLIX cubre NUEVA. Los domingos no hay aviso (puesto que no se cubre).
+// key = 'mes0-día' (mes 0-based).
 function gerardoAvisos(names,dow,key){
-  if(FELIX_DIC[key]) return [{txt:'FÉLIX DA DESCANSO EN '+FELIX_DIC[key],rojo:true}];
   if(dow===0) return []; // 0 = domingo
   if(key==='11-5') return []; // sábado 5 dic: sin aviso
-  const [m,d]=key.split('-').map(Number);
-  const desde24=(m>10)||(m===10&&d>=24); // FELIX (rojo) solo a partir del 24 nov
   const a=[];
-  if(names.includes('RUBEN DARIO')){
-    if(desde24&&dow===2) a.push({txt:'FELIX DA DESCANSO A RUBEN DARIO',rojo:true}); // martes
-    else a.push({txt:'GERARDO DA DESCANSO A RUBEN DARIO',rojo:false});
-  }
+  if(names.includes('RUBEN DARIO')) a.push({txt:'FÉLIX DA DESCANSO EN POSADA',rojo:true});
+  if(names.includes('GABRIEL ANTUNEZ')) a.push({txt:'FÉLIX DA DESCANSO EN NUEVA',rojo:true});
   return a;
 }
 
