@@ -194,7 +194,7 @@
   @keyframes findeSweep { 0%{left:-80px} 60%,100%{left:110%} }
   .finde-sub { display:block;font-family:'Share Tech Mono',monospace;font-weight:400;font-size:.6rem;letter-spacing:.35em;color:rgba(255,179,0,.7);margin-bottom:.4rem; }
 
-  /* AVISO GERARDO — GERARDO DA DESCANSO A RUBEN DARIO / BENITO ROMANO NORIEGA */
+  /* AVISO GERARDO — GERARDO DA DESCANSO A RUBEN DARIO */
   .gerardo-note {
     position:relative;overflow:hidden;text-align:center;
     border:2px solid #00ff6a;
@@ -462,7 +462,7 @@ const weeks=[
     months:[11,11,11,11,11,11,11],
     workers:[
       ["MARCOS PEREIRA","MARCOS PEREIRA","CIPRIAN BAESU","GABRIEL ANTUNEZ","JAGOBA","EMILIO MARCOS","BAMBA NDIAYE"],
-      ["","","GERARDO","LUIS FCO. ALONSO ALVAREZ","LUIS FCO. ALONSO ALVAREZ","FELIX GARCIA FERNANDEZ","BENITO ROMANO NORIEGA"],
+      ["","","GERARDO","LUIS FCO. ALONSO ALVAREZ","LUIS FCO. ALONSO ALVAREZ","FELIX GARCIA FERNANDEZ",""],
       ["","","IBRAHIMA DIA","","","JAGOBA","JESUS P. OLIVA"],
       ["","","JUAN PRIETO","","","VICTORIANO ANCA ROMANO","RUBEN DARIO"],
       ["","","","","","","VICTORIANO ANCA ROMANO"],
@@ -571,8 +571,8 @@ const AMARILLOS=new Set([
 ]);
 function countAmarillos(names){ return names.filter(n=>AMARILLOS.has(n)).length; }
 
-// AVISO GERARDO: solo de lunes a sábado (nunca domingo, que descansan los tres) y solo si descansa RUBEN DARIO y/o BENITO ROMANO NORIEGA
-// key = 'mes0-día' (mes 0-based). Desde el 24 nov: martes (RUBEN DARIO) y jueves (BENITO) lo da FELIX, en rojo.
+// AVISO GERARDO: solo de lunes a sábado (nunca domingo) y solo si descansa RUBEN DARIO
+// key = 'mes0-día' (mes 0-based). Desde el 24 nov: martes (RUBEN DARIO) lo da FELIX, en rojo.
 // DICIEMBRE: avisos rojos fijos por fecha (key 'mes0-día'): jueves 3, 17 y 31 → NUEVA; martes 8 y 22 → POSADA
 const FELIX_DIC={'11-3':'NUEVA','11-17':'NUEVA','11-31':'NUEVA','11-8':'POSADA','11-22':'POSADA'};
 function gerardoAvisos(names,dow,key){
@@ -585,10 +585,6 @@ function gerardoAvisos(names,dow,key){
   if(names.includes('RUBEN DARIO')){
     if(desde24&&dow===2) a.push({txt:'FELIX DA DESCANSO A RUBEN DARIO',rojo:true}); // martes
     else a.push({txt:'GERARDO DA DESCANSO A RUBEN DARIO',rojo:false});
-  }
-  if(names.includes('BENITO ROMANO NORIEGA')){
-    if(desde24&&dow===4) a.push({txt:'FELIX DA DESCANSO A BENITO',rojo:true}); // jueves
-    else a.push({txt:'GERARDO DA DESCANSO A BENITO ROMANO NORIEGA',rojo:false});
   }
   return a;
 }
@@ -638,7 +634,7 @@ function setDay(offset, btn){
   const dorados=new Set(['JUAN PRIETO','MBAYE KAERE','IBRAHIMA DIA']);
   const azules=new Set(['GERARDO','JESUS P. OLIVA','ANGEL DEL HOYO GONZALEZ','JAGOBA']);
   const cyanes=new Set([]);
-  const verdes=new Set(['RUBEN DARIO','BENITO ROMANO NORIEGA']);
+  const verdes=new Set(['RUBEN DARIO']);
   const rosas=new Set(['LUCIANO']);
   const rojos=new Set([]);
 
