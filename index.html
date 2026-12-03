@@ -319,6 +319,49 @@
     animation:gerardoPulse 1.6s ease-in-out infinite;
   }
 
+  /* AVISO NARANJA — LUIS FRANCISCO JORNADA PARTIDA (sábados y domingos) */
+  .gerardo-note.naranja {
+    border-color:#ff8c00;color:#ff9d1f;text-shadow:0 0 14px #ff8c00aa;
+    background:repeating-linear-gradient(45deg,rgba(255,140,0,.07) 0 14px,rgba(255,140,0,.18) 14px 28px);
+    box-shadow:0 0 22px #ff8c0077,0 0 60px #ff8c0033;
+    animation:naranjaPulse 1.6s ease-in-out infinite;
+  }
+  .wk-tag-g.naranja {
+    color:#ff9d1f;border-color:#ff8c00;background:rgba(255,140,0,.12);
+    animation:naranjaPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes naranjaPulse {
+    0%,100%{box-shadow:0 0 22px #ff8c0077,0 0 60px #ff8c0033;border-color:#ff8c00}
+    50%{box-shadow:0 0 36px #ff8c00dd,0 0 90px #ff8c0066;border-color:#ffcc80}
+  }
+
+  /* ADORNOS NAVIDEÑOS (solo decorativos) */
+  .xmas-lights {
+    position:relative;z-index:10;display:flex;justify-content:space-between;
+    height:30px;padding:0 6px;overflow:hidden;pointer-events:none;
+    border-top:2px solid #1f6b3a;
+  }
+  .xmas-lights i {
+    flex:none;width:9px;height:14px;margin-top:3px;border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;
+    background:var(--c);box-shadow:0 0 10px 2px var(--c);
+    animation:xmasBlink 1.8s ease-in-out infinite;
+  }
+  .xmas-lights i:nth-child(4n+1){--c:#ff2b3d}
+  .xmas-lights i:nth-child(4n+2){--c:#00e676;animation-delay:.45s;margin-top:9px}
+  .xmas-lights i:nth-child(4n+3){--c:#ffd700;animation-delay:.9s}
+  .xmas-lights i:nth-child(4n){--c:#00b0f0;animation-delay:1.35s;margin-top:9px}
+  @keyframes xmasBlink { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .xmas-motif { font-size:1.6rem;letter-spacing:.6em;padding-left:.6em;margin-top:1rem;user-select:none; }
+  .snowflake {
+    position:fixed;top:0;z-index:5;pointer-events:none;color:#fff;opacity:0;user-select:none;
+    animation:snowFall linear infinite;
+  }
+  @keyframes snowFall {
+    0%{transform:translate(0,-5vh) rotate(0);opacity:0}
+    10%,90%{opacity:.55}
+    100%{transform:translate(40px,105vh) rotate(360deg);opacity:0}
+  }
+
   footer { border-top:1px solid rgba(0,245,255,.1);padding:2.5rem 0;text-align:center; }
   .footer-main { font-family:'Orbitron',sans-serif;font-size:1.2rem;font-weight:700;letter-spacing:.25em;color:var(--cyan);text-shadow:var(--glow-cyan);margin-bottom:.8rem; }
   .footer-sub { font-size:.55rem;letter-spacing:.25em;color:rgba(0,245,255,.25); }
@@ -345,6 +388,22 @@ for(let i=0;i<18;i++){
 }
 </script>
 
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+
+<script>
+// ADORNOS NAVIDEÑOS: luces y nieve (no tocan los datos)
+for(let i=0;i<40;i++){ document.getElementById('xmasLights').appendChild(document.createElement('i')); }
+for(let i=0;i<30;i++){
+  const f=document.createElement('div');f.className='snowflake';f.textContent='❄';
+  f.setAttribute('aria-hidden','true');
+  f.style.left=Math.random()*96+'vw';
+  f.style.fontSize=(8+Math.random()*10)+'px';
+  f.style.animationDuration=(10+Math.random()*12)+'s';
+  f.style.animationDelay=(-Math.random()*20)+'s';
+  document.body.appendChild(f);
+}
+</script>
+
 <div class="container">
   <header>
     <div class="top-bar">
@@ -354,6 +413,7 @@ for(let i=0;i<18;i++){
     </div>
     <h1>DESCANSOS</h1>
     <p class="subtitle">Cuadrante de Descansos — Limpieza de Llanes — Diciembre 2026</p>
+    <div class="xmas-motif" aria-hidden="true">🎄⭐🎅⭐🎄</div>
   </header>
 
   <div class="line-deco"><div class="ldi"></div></div>
@@ -371,6 +431,11 @@ for(let i=0;i<18;i++){
   <!-- AVISO GERARDO (lunes a sábado) -->
   <section id="gerardoSection" style="margin-bottom:1.5rem;display:none;">
     <div class="gerardo-note" id="gerardoNote"></div>
+  </section>
+
+  <!-- AVISO LUIS FRANCISCO (sábados y domingos, naranja) -->
+  <section id="findeSection" style="margin-bottom:1.5rem;display:none;">
+    <div class="gerardo-note naranja" id="findeNote"></div>
   </section>
 
   <!-- DESCANSAN PANEL -->
@@ -582,6 +647,10 @@ function gerardoAvisos(names,dow,key){
   return a;
 }
 
+// AVISO LUIS FRANCISCO (naranja): todos los sábados y domingos del cuadrante, excepto el sábado 5 dic.
+const AVISO_FINDE='LUIS FRANCISCO JORNADA PARTIDA';
+function hayAvisoFinde(dow,key){ return (dow===6||dow===0) && key!=='11-5'; }
+
 function getRestingOnDate(date){
   const y=date.getFullYear(), m=date.getMonth(), d=date.getDate();
   const inRange=(y===2026&&((m===10&&d===30)||m===11))||(y===2027&&m===0&&d<=3);
@@ -618,6 +687,11 @@ function setDay(offset, btn){
   gNote.innerHTML=gAv.map(a=>`<div class="g-line">⚡ ${a.txt} ⚡</div>`).join('');
   gNote.classList.toggle('rojo',gAv.some(a=>a.rojo));
   document.getElementById('gerardoSection').style.display=gAv.length?'block':'none';
+
+  // AVISO LUIS FRANCISCO (naranja)
+  const finde=resting!==null&&hayAvisoFinde(date.getDay(),date.getMonth()+'-'+date.getDate());
+  document.getElementById('findeNote').innerHTML=finde?`<div class="g-line">⚡ ${AVISO_FINDE} ⚡</div>`:'';
+  document.getElementById('findeSection').style.display=finde?'block':'none';
 
   // COLORES DE LOS OPERARIOS
   // AMARILLO: CIPRIAN BAESU, MARCOS PEREIRA, LUIS FCO. ALONSO ALVAREZ,
@@ -701,7 +775,8 @@ function renderTable(hl){
     week.dates.forEach((d,di)=>{
       const colNames=week.workers.map(r=>r[di]).filter(n=>n&&n.trim());
       const gTag=(di<6?gerardoAvisos(colNames,(di+1)%7,week.months[di]+'-'+week.nums[di]):[]).map(a=>`<div class="wk-tag-g${a.rojo?' rojo':''}">⚡ ${a.txt}</div>`).join('');
-      html+=`<td class="date-row">${d}${gTag}</td>`;
+      const fTag=hayAvisoFinde((di+1)%7,week.months[di]+'-'+week.nums[di])?`<div class="wk-tag-g naranja">⚡ ${AVISO_FINDE}</div>`:'';
+      html+=`<td class="date-row">${d}${gTag}${fTag}</td>`;
     });
     html+='</tr>';
 
